@@ -80,7 +80,10 @@ export default function WithdrawScreen() {
         const data = await res.json();
         if (data.success && data.user) {
           const rewardPoints =
-            data.user.rewardPoints || data.user.totalEarnings || 0;
+            data.user.rewardPoints ||
+            data.user.totalRewards ||
+            data.user.totalEarnings ||
+            0;
           setPoints(Number(rewardPoints));
         }
       } catch (err) {

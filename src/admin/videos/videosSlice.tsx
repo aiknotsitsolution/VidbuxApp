@@ -27,7 +27,7 @@ const normalizeVideoListItem = (video) => ({
   status: video.status || (video.isPublic === false ? "Private" : "Public"),
   likesCount: Number(video.likesCount || video.likes || 0),
   avgWatchPercent: Number(video.avgWatchPercent || 0),
-  earnings: Number(video.earnings || 0),
+  rewards: Number(video.rewards || video.rewardPoints || video.earnings || 0),
   totalWatchTime: video.totalWatchTime || "",
   raw: video,
 });

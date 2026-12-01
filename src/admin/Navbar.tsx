@@ -220,41 +220,46 @@ export default function Navbar({ onMenuPress, points = 0 }) {
 
   return (
     <>
-      <StatusBar barStyle="light-content" backgroundColor="#0f0f0f" />
+      <StatusBar barStyle="light-content" />
       <View style={styles.navbar}>
-        {/* Top Row: Logo + Search icon + Avatar / Sign in */}
+        {/* Top Row: Logo + badges + Avatar / Sign in */}
         <View style={styles.topRow}>
-          <View style={styles.logoSection}>
+          <View
+            style={[
+              styles.logoSection,
+              !isLoggedIn && styles.guestSide,
+            ]}
+          >
             <Image
-              source={require("../../assets/VidBuxApp-logo.png")}
+              source={require("../../assets/vidbux.png")}
               style={styles.logoImage}
               resizeMode="contain"
               accessibilityLabel="VidBuxApp"
             />
-            <Text style={styles.logoText}>VidBuxApp</Text>
+          </View>
 
-            {/* Search icon next to logo */}
-            <View style={styles.badgesRow}>
-              <View style={styles.pointsBadge}>
-                <Text style={styles.star}>★</Text>
-                <Text style={styles.pointsText}>
-                  {Number(points).toFixed(1)}
-                </Text>
-                <Text style={styles.ptsLabel}>pts</Text>
-              </View>
-
-              {isLoggedIn && (
-                <View style={styles.trustBadge}>
-                  <Text style={styles.trustIcon}>🛡️</Text>
-                  <Text style={styles.trustScoreText}>{trustScore}</Text>
-                  <Text style={styles.trustLabel}>trust</Text>
-                </View>
-              )}
+          <View style={styles.badgesRow}>
+            <View style={styles.pointsBadge}>
+              <Text style={styles.star}>★</Text>
+              <Text style={styles.pointsText}>
+                {Number(points).toFixed(1)}
+              </Text>
+              <Text style={styles.ptsLabel}>pts</Text>
             </View>
+
+            {isLoggedIn && (
+              <View style={styles.trustBadge}>
+                <Text style={styles.trustIcon}>🛡️</Text>
+                <Text style={styles.trustScoreText}>{trustScore}</Text>
+                <Text style={styles.trustLabel}>trust</Text>
+              </View>
+            )}
           </View>
 
           {/* Right: Avatar / Sign in */}
-          <View style={styles.right}>
+          <View
+            style={[styles.right, !isLoggedIn && styles.guestSide]}
+          >
             {isLoggedIn ? (
               <TouchableOpacity
                 onPress={() => setIsDropdownOpen(true)}
@@ -289,8 +294,6 @@ export default function Navbar({ onMenuPress, points = 0 }) {
             )}
           </View>
         </View>
-
-        {/* Badges Row: Points + Trust Score (below logo) */}
 
         {/* Full-width Search */}
         <View style={styles.searchContainer}>
@@ -583,18 +586,19 @@ const styles = StyleSheet.create({
   topRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
     marginBottom: 8,
   },
   logoSection: {
-    flexDirection: "row",
+    width: 48,
     alignItems: "center",
-    flexShrink: 0,
-    gap: 5,
+    justifyContent: "center",
+  },
+  guestSide: {
+    width: 76,
   },
   logoImage: {
-    width: 38,
-    height: 38,
+    width: 40,
+    height: 40,
   },
   logoText: {
     color: "#ef4444",
@@ -619,16 +623,18 @@ const styles = StyleSheet.create({
 
   /* ===== Badges below logo ===== */
   badgesRow: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 8,
-    marginBottom: 10,
-    paddingLeft: 2,
   },
   pointsBadge: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#1a1a1a",
+    minWidth: 88,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 14,
@@ -654,7 +660,9 @@ const styles = StyleSheet.create({
   trustBadge: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#1a1a1a",
+    minWidth: 104,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 14,
@@ -687,40 +695,42 @@ const styles = StyleSheet.create({
     backgroundColor: "#121212",
     borderWidth: 1,
     borderColor: "#2d2d2d",
-    borderTopLeftRadius: 22,
-    borderBottomLeftRadius: 22,
+    borderTopLeftRadius: 24,
+    borderBottomLeftRadius: 24,
     paddingHorizontal: 16,
-    paddingVertical: Platform.OS === "ios" ? 10 : 8,
+    paddingVertical: Platform.OS === "ios" ? 12 : 10,
     color: "#fff",
     fontSize: 15,
-    minHeight: 40,
+    minHeight: 46,
   },
   searchBtn: {
     backgroundColor: "#1f1f1f",
     borderWidth: 1,
     borderColor: "#2d2d2d",
     borderLeftWidth: 0,
-    borderTopRightRadius: 22,
-    borderBottomRightRadius: 22,
+    borderTopRightRadius: 24,
+    borderBottomRightRadius: 24,
     paddingHorizontal: 16,
     justifyContent: "center",
     alignItems: "center",
     minWidth: 48,
-    minHeight: 40,
+    minHeight: 46,
   },
   searchIcon: {
-    fontSize: 17,
+    fontSize: 18,
   },
 
   /* ===== Right side ===== */
   right: {
+    width: 48,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
   },
   avatarBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: "#4f46e5",
     alignItems: "center",
     justifyContent: "center",
@@ -737,7 +747,9 @@ const styles = StyleSheet.create({
   },
   signInBtn: {
     backgroundColor: "#dc2626",
-    paddingHorizontal: 14,
+    minWidth: 72,
+    alignItems: "center",
+    paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 18,
   },

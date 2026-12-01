@@ -327,9 +327,10 @@ export function ProfileScreen() {
           subscribers: profile.subscribers || 0,
           totalVideos: profile.totalVideos || profile.videos?.length || 0,
           totalViews: profile.totalViews || 0,
-          totalEarnings: profile.totalEarnings || 0,
+          totalRewards: profile.totalRewards || profile.totalEarnings || 0,
           avgRPM: profile.avgRPM || 0,
-          earningsThisMonth: profile.earningsThisMonth || 0,
+          rewardsThisMonth:
+            profile.rewardsThisMonth || profile.earningsThisMonth || 0,
           pendingWithdrawal: profile.pendingWithdrawal || 0,
           likedCount: profile.likedVideos?.length || 0,
           watchLaterCount: profile.watchLaterVideos?.length || 0,
@@ -635,7 +636,7 @@ export function ProfileScreen() {
                     ch.user?._id ||
                     ch.user?.id ||
                     user._id,
-                  earnings: v.earnings || 0,
+                  rewards: v.rewards || v.rewardPoints || v.earnings || 0,
                   dislikes: v.dislikesCount ?? v.dislikes ?? 0,
                   commentsCount: Array.isArray(v.comments)
                     ? v.comments.length
@@ -1349,7 +1350,7 @@ export function ProfileScreen() {
         new Date(a.uploadDate || 0).getTime()
       );
     if (sortBy === "views") return (b.views || 0) - (a.views || 0);
-    if (sortBy === "earnings") return (b.earnings || 0) - (a.earnings || 0);
+    if (sortBy === "rewards") return (b.rewards || 0) - (a.rewards || 0);
     return 0;
   });
 
@@ -1369,7 +1370,7 @@ export function ProfileScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#0f0f0f" />
+      <StatusBar barStyle="light-content" />
       <Navbar onMenuPress={() => {}} points={0} />
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -1722,7 +1723,7 @@ export function ProfileScreen() {
                     s === "latest"
                       ? "views"
                       : s === "views"
-                        ? "earnings"
+                        ? "rewards"
                         : "latest",
                   )
                 }
@@ -1732,7 +1733,7 @@ export function ProfileScreen() {
                     ? "Latest"
                     : sortBy === "views"
                       ? "Most viewed"
-                      : "Highest earnings"}
+                      : "Highest rewards"}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -1789,18 +1790,18 @@ export function ProfileScreen() {
 
         {activeTab === "my-videos" && (
           <View style={[styles.section, { paddingHorizontal: 16 }]}>
-            <Text style={styles.sectionTitle}>Earnings</Text>
-            <View style={styles.earningsRow}>
+            <Text style={styles.sectionTitle}>Rewards</Text>
+            <View style={styles.rewardsRow}>
               <View style={styles.earnCard}>
                 <Text style={styles.earnLabel}>This month</Text>
                 <Text style={styles.earnValue}>
-                  ₹{(user.earningsThisMonth || 0).toLocaleString()}
+                  ₹{(user.rewardsThisMonth || 0).toLocaleString()}
                 </Text>
               </View>
               <View style={styles.earnCard}>
                 <Text style={styles.earnLabel}>Total</Text>
                 <Text style={styles.earnValue}>
-                  ₹{(user.totalEarnings || 0).toLocaleString()}
+                  ₹{(user.totalRewards || 0).toLocaleString()}
                 </Text>
               </View>
             </View>
@@ -2675,7 +2676,7 @@ const styles = StyleSheet.create({
   videoMeta: { color: "#aaa", fontSize: 12, marginTop: 4 },
   channelHint: { color: "#71717a", fontSize: 11, marginTop: 2 },
 
-  earningsRow: { flexDirection: "row", gap: 12, marginTop: 8 },
+  rewardsRow: { flexDirection: "row", gap: 12, marginTop: 8 },
   earnCard: {
     flex: 1,
     backgroundColor: "#181818",
