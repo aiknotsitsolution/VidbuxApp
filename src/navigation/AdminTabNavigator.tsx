@@ -12,7 +12,7 @@ import VideoDetailScreen from "../admin/VideoDetailScreen";
 import ChannelScreen from "../admin/ChannelScreen";
 import Leaderboard from "../admin/Leaderboard";
 import SubscribedChannels from "../admin/SubscribedChannels";
-import WithdrawScreen from "../admin/Withdraw";
+import RewardsScreen from "../admin/RewardsScreen";
 import ViewAll from "../admin/ViewAll";
 import SearchPage from "../admin/SearchPage";
 
@@ -159,7 +159,7 @@ export default function AdminTabNavigator() {
       <Stack.Screen name="MainTabs" component={TabNavigator} />
       <Stack.Screen name="VideoDetail" component={VideoDetailScreen} />
       <Stack.Screen name="SubscribedChannels" component={SubscribedChannels} />
-      <Stack.Screen name="Withdraw" component={WithdrawScreen} />
+      <Stack.Screen name="Rewards" component={RewardsScreen} />
       <Stack.Screen name="ChannelScreen" component={ChannelScreen} />
       <Stack.Screen name="Profile" component={ProfileRoute} />
       <Stack.Screen name="Studio" component={ChannelScreen} />

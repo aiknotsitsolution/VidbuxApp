@@ -1,6 +1,6 @@
 <dependencies>
   <compile
-      roots=":@@:expo-modules-core::release,io.github.expo.pika:pika-api:1.1.0@jar,io.github.expo:expo-modules-v2-react:0.2.7@aar,androidx.core:core-ktx:1.17.0@aar,com.google.android.play:integrity:1.4.0@aar,com.google.android.gms:play-services-tasks:18.2.0@aar,com.google.android.gms:play-services-basement:18.4.0@aar,androidx.fragment:fragment:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.activity:activity:1.0.0@aar,androidx.customview:customview:1.0.0@aar,androidx.core:core:1.17.0@aar,androidx.core:core:1.17.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2@jar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.savedstate:savedstate:1.0.0@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2@jar,io.github.expo.kolibri:runtime:0.2.4@jar,io.github.expo.kolibri:kolibri-android:0.2.4@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.arch.core:core-runtime:2.1.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.annotation:annotation-jvm:1.8.1@jar,androidx.annotation:annotation-experimental:1.4.1@aar,androidx.core:core-viewtree:1.0.0@aar,org.jetbrains.kotlin:kotlin-stdlib:2.2.10@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10@jar,org.jetbrains:annotations:23.0.0@jar,com.google.android.play:core-common:2.0.4@aar,com.google.guava:listenablefuture:1.0@jar,org.jspecify:jspecify:1.0.0@jar">
+      roots=":@@:expo-modules-core::release,io.github.expo.pika:pika-api:1.1.0@jar,io.github.expo:expo-modules-v2-react:0.3.0@aar,androidx.core:core-ktx:1.17.0@aar,com.google.android.play:integrity:1.4.0@aar,com.google.android.gms:play-services-tasks:18.2.0@aar,com.google.android.gms:play-services-basement:18.4.0@aar,androidx.fragment:fragment:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.activity:activity:1.0.0@aar,androidx.customview:customview:1.0.0@aar,androidx.core:core:1.17.0@aar,androidx.core:core:1.17.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2@jar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.savedstate:savedstate:1.0.0@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2@jar,io.github.expo.kolibri:runtime:0.3.0@jar,io.github.expo.kolibri:kolibri-android:0.3.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.arch.core:core-runtime:2.1.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.annotation:annotation-jvm:1.8.1@jar,androidx.annotation:annotation-experimental:1.4.1@aar,androidx.core:core-viewtree:1.0.0@aar,org.jetbrains.kotlin:kotlin-stdlib:2.2.10@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10@jar,org.jetbrains:annotations:23.0.0@jar,com.google.android.play:core-common:2.0.4@aar,com.google.guava:listenablefuture:1.0@jar,org.jspecify:jspecify:1.0.0@jar">
     <dependency
         name=":@@:expo-modules-core::release"
         simpleName="artifacts::expo-modules-core"/>
@@ -8,7 +8,7 @@
         name="io.github.expo.pika:pika-api:1.1.0@jar"
         simpleName="io.github.expo.pika:pika-api"/>
     <dependency
-        name="io.github.expo:expo-modules-v2-react:0.2.7@aar"
+        name="io.github.expo:expo-modules-v2-react:0.3.0@aar"
         simpleName="io.github.expo:expo-modules-v2-react"/>
     <dependency
         name="androidx.core:core-ktx:1.17.0@aar"
@@ -65,10 +65,10 @@
         name="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2@jar"
         simpleName="org.jetbrains.kotlinx:kotlinx-coroutines-android"/>
     <dependency
-        name="io.github.expo.kolibri:runtime:0.2.4@jar"
+        name="io.github.expo.kolibri:runtime:0.3.0@jar"
         simpleName="io.github.expo.kolibri:runtime"/>
     <dependency
-        name="io.github.expo.kolibri:kolibri-android:0.2.4@aar"
+        name="io.github.expo.kolibri:kolibri-android:0.3.0@aar"
         simpleName="io.github.expo.kolibri:kolibri-android"/>
     <dependency
         name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"

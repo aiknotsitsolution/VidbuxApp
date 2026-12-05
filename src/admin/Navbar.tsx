@@ -150,6 +150,7 @@ export default function Navbar({ onMenuPress, points = 0 }) {
         const data = res.data?.data || res.data?.hints || res.data || [];
         setHints(Array.isArray(data) ? data : []);
         setShowHints(true);
+        
       } catch {
         setHints([]);
         setShowHints(true);
@@ -488,11 +489,11 @@ export default function Navbar({ onMenuPress, points = 0 }) {
               )}
 
               <MenuItem
-                icon="💰"
-                label="Withdraw Rewards"
+                icon="🎁"
+                label="Points"
                 onPress={() => {
                   setIsDropdownOpen(false);
-                  navigation.navigate("Withdraw");
+                  navigation.navigate("Rewards");
                 }}
               />
               <MenuItem

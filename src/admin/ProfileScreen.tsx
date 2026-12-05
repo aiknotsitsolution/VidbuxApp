@@ -41,7 +41,7 @@ import AdminBottomTabs from "./AdminBottomTabs";
 import {
   Eye,
   Clock,
-  IndianRupee,
+  Gift,
   Edit,
   Lock,
   EyeOff,
@@ -327,11 +327,8 @@ export function ProfileScreen() {
           subscribers: profile.subscribers || 0,
           totalVideos: profile.totalVideos || profile.videos?.length || 0,
           totalViews: profile.totalViews || 0,
-          totalRewards: profile.totalRewards || profile.totalEarnings || 0,
-          avgRPM: profile.avgRPM || 0,
-          rewardsThisMonth:
-            profile.rewardsThisMonth || profile.earningsThisMonth || 0,
-          pendingWithdrawal: profile.pendingWithdrawal || 0,
+          totalRewards: profile.totalRewards || profile.rewardPoints || 0,
+          rewardsThisMonth: profile.rewardsThisMonth || 0,
           likedCount: profile.likedVideos?.length || 0,
           watchLaterCount: profile.watchLaterVideos?.length || 0,
           channelsCount: profile.channels?.length || 0,
@@ -1410,9 +1407,9 @@ export function ProfileScreen() {
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.pillSecondary}
-                  onPress={() => navigation.navigate("Withdraw")}
+                  onPress={() => navigation.navigate("Rewards")}
                 >
-                  <Text style={styles.pillSecondaryText}>Withdraw</Text>
+                  <Text style={styles.pillSecondaryText}>Points</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.pencilBtn}
@@ -1793,15 +1790,15 @@ export function ProfileScreen() {
             <Text style={styles.sectionTitle}>Rewards</Text>
             <View style={styles.rewardsRow}>
               <View style={styles.earnCard}>
-                <Text style={styles.earnLabel}>This month</Text>
+                <Text style={styles.earnLabel}>Points this month</Text>
                 <Text style={styles.earnValue}>
-                  ₹{(user.rewardsThisMonth || 0).toLocaleString()}
+                  {(user.rewardsThisMonth || 0).toLocaleString()}
                 </Text>
               </View>
               <View style={styles.earnCard}>
-                <Text style={styles.earnLabel}>Total</Text>
+                <Text style={styles.earnLabel}>Total points</Text>
                 <Text style={styles.earnValue}>
-                  ₹{(user.totalRewards || 0).toLocaleString()}
+                  {(user.totalRewards || 0).toLocaleString()}
                 </Text>
               </View>
             </View>
@@ -1909,11 +1906,11 @@ export function ProfileScreen() {
               style={styles.menuItem}
               onPress={() => {
                 setShowMenu(false);
-                navigation.navigate("Withdraw");
+                navigation.navigate("Rewards");
               }}
             >
-              <IndianRupee size={22} color="#fff" />
-              <Text style={styles.menuText}>Withdraw</Text>
+              <Gift size={22} color="#fff" />
+              <Text style={styles.menuText}>Points</Text>
             </TouchableOpacity>
 
             <TouchableOpacity

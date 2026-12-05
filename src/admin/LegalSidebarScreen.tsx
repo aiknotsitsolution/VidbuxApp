@@ -202,14 +202,12 @@ export default function LegalSidebarScreen() {
             <Text style={styles.heading}>Rewards and Advertising</Text>
             <Text style={styles.paragraph}>
               Rewarded ads may provide in-app points when an eligible ad is
-              completed and the server confirms the event. Points are not a
-              guaranteed cash payment. Rewards may be limited, reversed, or
-              frozen for duplicate accounts, automation, invalid activity,
-              fraud, policy violations, or technical errors. Conversion rates,
-              eligibility, minimum withdrawal thresholds, supported payout
-              methods, and processing times depend on the active VidBuxApp
-              rewards program and are shown when available. Never click ads or
-              interact with ads solely to manipulate rewards.
+              completed and the server confirms the event. Points are
+              promotional in-app rewards and cannot be redeemed or exchanged
+              for money. Rewards may be limited, reversed, or frozen for
+              duplicate accounts, automation, invalid activity, fraud, policy
+              violations, or technical errors. Never click ads or interact with
+              ads solely to manipulate rewards.
             </Text>
 
             <Text style={styles.heading}>Your Rights</Text>

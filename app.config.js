@@ -80,18 +80,28 @@ module.exports = {
   ...app,
   expo: {
     ...appExpo,
+    version: "6.0.1",
     icon: "./assets/vidbux.png",
     android: {
       ...(appExpo.android || {}),
-      package: "com.vidbux.myapp",
+      package: "com.vidbuxapp.myapp",
+      versionCode: 7,
+      blockedPermissions: [
+        ...new Set([
+          ...((appExpo.android && appExpo.android.blockedPermissions) || []),
+          "android.permission.SYSTEM_ALERT_WINDOW",
+          "android.permission.RECORD_AUDIO",
+        ]),
+      ],
     },
     ios: {
       ...(appExpo.ios || {}),
-      bundleIdentifier: "com.vidbux.myapp",
+      bundleIdentifier: "com.vidbuxapp.myapp",
     },
     plugins: [
       ...(appExpo.plugins || []),
       ...expoPlugins,
+      "./plugins/with-release-no-minify",
       ...(googlePlugin ? [googlePlugin] : []),
       [
         "expo-splash-screen",
